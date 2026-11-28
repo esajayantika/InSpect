@@ -1,28 +1,15 @@
-import { useState } from "react";
-import { analizeVariance } from "../utils/analyzeVariance";
-import type { Report, ItemData } from "../types";
+import type { Report } from "../types";
 
 type GenerateReportProps = {
-  listdata: ItemData[];
+  onGenerate: () => void;
+  reports: Report[] | null;
 };
 
-const GenerateReport = ({ listdata }: GenerateReportProps) => {
-  const [reports, setReports] = useState<Report[] | null>(null);
-
-  const handleVariance = () => {
-    // cek satu2 objek aray data item menggunakan analizevariance
-    const checkItems = listdata.map((item) => {
-      return analizeVariance(item);
-    });
-
-    // masukin ke dalam aray report
-    setReports(checkItems);
-  };
-
+const GenerateReport = ({ onGenerate, reports }: GenerateReportProps) => {
   return (
     <div>
       <h1>Report Variance</h1>
-      <button className="btn-generate" type="button" onClick={handleVariance}>
+      <button className="btn-generate" type="button" onClick={onGenerate}>
         Generate
       </button>
 
