@@ -1,0 +1,12 @@
+.dropzone {
+  border: 2px dashed #ccc;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+}
+
+.dropzone-active {
+  border-color: #007bff;
+  background: #f0f8ff;
+}

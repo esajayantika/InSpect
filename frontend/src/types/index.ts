@@ -26,3 +26,15 @@ export type Report = {
   reasons: string[];
   totalFlags: number;
 };
+
+export type Harga = {
+  sku: string;
+  price: number;
+};
+
+export type CsvData = {
+  sku: string;
+  name: string;
+  soh: number;
+  actualCount: number;
+};
