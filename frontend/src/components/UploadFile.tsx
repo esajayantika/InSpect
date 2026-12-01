@@ -6,11 +6,17 @@ import type { CsvData } from "../types";
 
 type DataInputProps = {
   onadd: (items: CsvData[]) => void;
+  onReset: () => void;
 };
 
-const UploadFile = ({ onadd }: DataInputProps) => {
+const UploadFile = ({ onadd, onReset }: DataInputProps) => {
   const [parsedData, setParsedData] = useState<CsvData[] | null>(null);
   const [fileName, setFileName] = useState("");
+
+  // fungsi reset inputan sebelum masukin data baru
+  const handleReset = () => {
+    (setParsedData(null), setFileName(""), onReset());
+  };
 
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
@@ -62,6 +68,10 @@ const UploadFile = ({ onadd }: DataInputProps) => {
         <input {...getInputProps()} />
         {isDragActive ? <p>Lepaskan file CSV disini...</p> : <p>Drag & drop file CSV, atau klik untuk memilih...</p>}
       </div>
+
+      <button type="button" onClick={handleReset}>
+        Reset data
+      </button>
 
       {fileName && <p>File dipilih: {fileName}</p>}
 
