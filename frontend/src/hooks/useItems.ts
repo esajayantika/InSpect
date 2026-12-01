@@ -9,33 +9,27 @@ const buildInput = (row: CsvData): ItemInput => ({
   stockControl: STOCK_CONTROL.includes(row.sku),
   itemMovement: ITEM_SLOW_DAN_DEADMOVING.includes(row.sku),
 });
-// inisiasi id untuk dimasukkan ke format itemdata (report)
-const newId = (items: ItemData[]) => (items.length > 0 ? Math.max(...items.map((i) => i.id)) + 1 : 1);
 
 const useItems = () => {
   const [dataItem, setDataItem] = useState<ItemData[]>([]);
 
-  // Fungsi Tambah data dengan State, untuk itemform(1 item)
-  const handleAdd = (newItem: ItemInput) => {
-    setDataItem((prev) => [...prev, { ...newItem, id: newId(prev) }]);
+  // Untuk bulk Upload CSV, Reset all data tempel yang baru
+  const handleImportCsv = (rows: CsvData[]) => {
+    setDataItem(
+      rows.map((row, index) => ({
+        ...buildInput(row),
+        id: index + 1,
+      })),
+    );
   };
 
-  // Untuk bulk Upload CSV
-  const handleImportCsv = (rows: CsvData[]) => {
-    setDataItem((prev) => {
-      const dataId = newId(prev);
-      const buildData = rows.map((row, index) => ({
-        ...buildInput(row),
-        id: dataId + index,
-      }));
-      return [...prev, ...buildData];
-    });
-  };
+  // Fungsi Reset Manual
+  const resetItems = () => setDataItem([]);
 
   return {
     dataItem,
-    handleAdd,
     handleImportCsv,
+    resetItems,
   };
 };
 
