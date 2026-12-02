@@ -69,7 +69,7 @@ const UploadFile = ({ onadd, onReset }: DataInputProps) => {
         {isDragActive ? <p>Lepaskan file CSV disini...</p> : <p>Drag & drop file CSV, atau klik untuk memilih...</p>}
       </div>
 
-      <button type="button" onClick={handleReset}>
+      <button type="button" style={{ width: "200px", height: "50px", border: "1px solid #f1f1f1", borderRadius: "10px", backgroundColor: "rgb(74, 101, 253)", cursor: "pointer" }} onClick={handleReset}>
         Reset data
       </button>
 

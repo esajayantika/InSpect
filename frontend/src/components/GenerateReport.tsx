@@ -1,4 +1,5 @@
 import type { Report } from "../types";
+import "./GenerateReport.css";
 
 type GenerateReportProps = {
   onGenerate: () => void;
